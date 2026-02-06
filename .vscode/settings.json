@@ -1,0 +1,96 @@
+{
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Copilot Power User — Settings VS Code recommandés
+  // ═══════════════════════════════════════════════════════════════════════════
+
+  // ─── Instructions & Fichiers de personnalisation ─────────────────────────
+  // Active le chargement de .github/copilot-instructions.md
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+
+  // Active AGENTS.md en racine
+  "chat.useAgentsMdFile": true,
+
+  // Active les AGENTS.md dans les sous-dossiers (expérimental)
+  "chat.useNestedAgentsMdFiles": true,
+
+  // Active les Agent Skills
+  "chat.useAgentSkills": true,
+
+  // Auto-apply des .instructions.md selon applyTo
+  "chat.includeApplyingInstructions": true,
+
+  // Instructions référencées via liens Markdown
+  "chat.includeReferencedInstructions": true,
+
+  // ─── Prompt Files ────────────────────────────────────────────────────────
+  // Dossiers additionnels pour les prompt files (en plus de .github/prompts/)
+  "chat.promptFilesLocations": [],
+
+  // ─── Agent ───────────────────────────────────────────────────────────────
+  // Nombre maximum de requêtes par session agent
+  "github.copilot.chat.agent.maxRequests": 30,
+
+  // Auto-fix : tenter de corriger automatiquement les erreurs après édition
+  "github.copilot.chat.agent.autoFix": true,
+
+  // ─── Commit Messages ────────────────────────────────────────────────────
+  // Instructions pour la génération de messages de commit
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Use conventional commits format (feat:, fix:, docs:, chore:, refactor:, test:). Write in English. Keep the first line under 72 chars. Add a body with details if the change is non-trivial."
+    }
+  ],
+
+  // ─── Code Review ─────────────────────────────────────────────────────────
+  // Instructions pour la revue de code
+  "github.copilot.chat.reviewSelection.instructions": [
+    {
+      "text": "Review for: correctness, security (secrets, injections, permissions), conventions (typing, naming, imports), performance, and maintainability. Flag any use of 'any' type, missing error handling, or unsanitized input."
+    }
+  ],
+
+  // ─── Sécurité & Approbation ──────────────────────────────────────────────
+  // Patterns de commandes terminal auto-approuvées (regex)
+  // Uniquement les commandes sûres : lint, test, build, format
+  "chat.tools.terminal.autoApprove": {
+    "npm test": true,
+    "npm run lint": true,
+    "npm run build": true,
+    "npx prettier": true,
+    "python -m pytest": true,
+    "python -m mypy": true,
+    "ruff check": true,
+    "ruff format": true,
+    "git status": true,
+    "git diff": true,
+    "git log": true
+  },
+
+  // ─── Éditeur ─────────────────────────────────────────────────────────────
+  // Formatage
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": "off",
+      "comments": "off",
+      "strings": "off"
+    }
+  },
+
+  // ─── Fichiers ────────────────────────────────────────────────────────────
+  "files.exclude": {
+    "**/.git": true,
+    "**/__pycache__": true,
+    "**/node_modules": true,
+    "**/.pytest_cache": true
+  },
+
+  // ─── Markdown ────────────────────────────────────────────────────────────
+  "markdown.validate.enabled": true,
+  "markdown.validate.fileLinks.enabled": "warning"
+}

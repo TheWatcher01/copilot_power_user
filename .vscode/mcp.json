@@ -1,0 +1,13 @@
+{
+  // Configuration des serveurs MCP pour le workspace Copilot Power User
+  // Voir : https://code.visualstudio.com/docs/copilot/customization/mcp-servers
+  "servers": {
+    // Context7 — Documentation technique à jour pour les bibliothèques
+    // Fournit les tools resolve-library-id et get-library-docs
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    }
+  }
+}
