@@ -48,8 +48,8 @@ agents:                            # Subagents autorises
   - "Green"
   # ou '*' pour tous, ou [] pour aucun
 model:                             # Modele unique ou fallback
-  - "Claude Opus 4"
-  - "o4-mini (copilot)"
+  - "Claude Opus 4.6"
+  - "Claude Sonnet 4.5"
 user-invokable: true               # Visible dans le dropdown
 disable-model-invocation: false    # Peut etre invoque comme subagent
 handoffs:
@@ -57,7 +57,7 @@ handoffs:
     agent: "target-agent"
     prompt: "Instructions pour l'agent cible."
     send: false                    # false = pre-remplit, true = auto-submit
-    model: "GPT-5 (copilot)"      # Modele pour le handoff
+    model: "Claude Sonnet 4.5"     # Modele pour le handoff
 ---
 ```
 

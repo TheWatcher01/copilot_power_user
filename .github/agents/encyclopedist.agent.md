@@ -10,10 +10,10 @@ tools:
   - "fetch"
   - "problems"
   - "agent"
-agents: "*"
+agents: ["*"]
 model:
-  - "Claude Opus 4"
-  - "o4-mini (copilot)"
+  - "Claude Sonnet 4.5"
+  - "Claude Haiku 4.5"
 user-invokable: true
 disable-model-invocation: false
 ---

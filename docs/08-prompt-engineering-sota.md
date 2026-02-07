@@ -166,4 +166,3 @@ Pour chaque fichier `.agent.md` ou `.prompt.md`, verifier :
 ## References
 
 - [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering)
-- [OpenAI Prompt Engineering](https://platform.openai.com/docs/guides/prompt-engineering)

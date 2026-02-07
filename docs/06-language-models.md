@@ -15,10 +15,10 @@ modele influence la qualite, la vitesse et le cout des reponses.
 
 | Strategie | Quand | Exemple |
 |-----------|-------|---------|
-| Modele par defaut | Taches generales | GPT-4.1 |
-| Modele de raisonnement | Taches complexes, debug | Claude Opus 4, o4-mini |
-| Modele rapide | Generation simple, reformulation | GPT-4.1-mini |
-| Multi-model fallback | Resilience | `["Claude Opus 4", "o4-mini (copilot)"]` |
+| Modele par defaut | Taches generales | Claude Sonnet 4.5 |
+| Modele de raisonnement | Taches complexes, debug | Claude Opus 4.6 |
+| Modele rapide | Generation simple, reformulation | Claude Haiku 4.5 |
+| Multi-model fallback | Resilience | `["Claude Opus 4.6", "Claude Sonnet 4.5"]` |
 
 ## Configuration
 
@@ -32,12 +32,12 @@ Copilot.
 
 ```yaml
 # Modele unique
-model: "Claude Opus 4"
+model: "Claude Opus 4.6"
 
 # Fallback : si le premier modele est indisponible, utiliser le second
 model:
-  - "Claude Opus 4"
-  - "o4-mini (copilot)"
+  - "Claude Opus 4.6"
+  - "Claude Sonnet 4.5"
 ```
 
 ### Dans les handoffs
@@ -47,27 +47,26 @@ handoffs:
   - label: "Implementation rapide"
     agent: "Implementer"
     prompt: "Implemente le plan."
-    model: "GPT-4.1 (copilot)"  # Modele specifique pour ce handoff
+    model: "Claude Haiku 4.5"  # Modele specifique pour ce handoff
 ```
 
 ### Format du nom de modele
 
-Le format est `Model Name (vendor)` :
-- `Claude Opus 4` — modele Anthropic
-- `Claude Sonnet 4 (copilot)` — via Copilot
-- `GPT-4.1 (copilot)` — via Copilot
-- `o4-mini (copilot)` — modele de raisonnement OpenAI
+Le format est `Model Name` :
+- `Claude Opus 4.6` — raisonnement profond Anthropic
+- `Claude Sonnet 4.5` — equilibre qualite/vitesse
+- `Claude Haiku 4.5` — rapide, taches simples
 
 ## Guide de choix par tache
 
 | Tache | Modele recommande | Raison |
 |-------|-------------------|--------|
-| Planification, architecture | Claude Opus 4 | Raisonnement approfondi |
-| Implementation standard | GPT-4.1 | Bon equilibre vitesse/qualite |
-| Revue de code | Claude Sonnet 4 | Analyse fine |
-| Debug complexe | o4-mini | Raisonnement par etapes |
-| Generation de doc | GPT-4.1-mini | Rapide, tache simple |
-| Refactoring large | Claude Opus 4 | Comprehension du contexte |
+| Planification, architecture | Claude Opus 4.6 | Raisonnement approfondi |
+| Implementation standard | Claude Sonnet 4.5 | Bon equilibre vitesse/qualite |
+| Revue de code | Claude Opus 4.6 | Analyse fine |
+| Debug complexe | Claude Opus 4.6 | Raisonnement par etapes |
+| Generation de doc | Claude Haiku 4.5 | Rapide, tache simple |
+| Refactoring large | Claude Opus 4.6 | Comprehension du contexte |
 
 ## Exemples operationnels
 
@@ -76,12 +75,12 @@ Les agents de ce workspace utilisent le multi-model fallback :
 ```yaml
 # planner.agent.md
 model:
-  - "Claude Opus 4"      # Prefere : raisonnement profond
-  - "o4-mini (copilot)"   # Fallback : raisonnement plus rapide
+  - "Claude Opus 4.6"       # Prefere : raisonnement profond
+  - "Claude Sonnet 4.5"     # Fallback : equilibre vitesse/qualite
 ```
 
-L'agent Planner utilise Claude Opus 4 par defaut pour sa capacite de
-raisonnement, avec un fallback sur o4-mini si le modele principal est
+L'agent Planner utilise Claude Opus 4.6 par defaut pour sa capacite de
+raisonnement, avec un fallback sur Claude Sonnet 4.5 si le modele principal est
 indisponible.
 
 ## Bring Your Own Key (BYOK)

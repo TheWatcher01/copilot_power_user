@@ -163,11 +163,11 @@ agents:                                # Subagents autorisés (expérimental)
   - "Red"                              # Noms spécifiques
   - "Green"
   # ou '*' pour tous, ou [] pour aucun
-model: "Claude Opus 4.5"              # Modèle unique
+model: "Claude Opus 4.6"              # Modèle unique
 # ou liste de fallback :
 model:
-  - "Claude Opus 4.5"
-  - "GPT-5.2 (copilot)"
+  - "Claude Opus 4.6"
+  - "Claude Sonnet 4.5"
 user-invokable: true                   # Visible dans le dropdown (default: true)
 disable-model-invocation: false        # Peut être invoqué comme subagent (default: false)
 target: "vscode"                       # vscode | github-copilot
@@ -176,7 +176,7 @@ handoffs:                              # Transitions vers d'autres agents
     agent: "implementation"
     prompt: "Implémente le plan ci-dessus."
     send: false                        # false = pré-remplit, true = auto-submit
-    model: "GPT-5.2 (copilot)"        # Modèle pour le handoff (optionnel)
+    model: "Claude Haiku 4.5"          # Modèle pour le handoff (optionnel)
 mcp-servers: []                        # MCP servers spécifiques (target: github-copilot)
 ---
 ```

@@ -13,8 +13,8 @@ agents:
   - "SubagentName"
   # ou '*' pour tous, ou [] pour aucun
 model:
-  - "Claude Opus 4"
-  - "o4-mini (copilot)"
+  - "Claude Opus 4.6"
+  - "Claude Sonnet 4.5"
 user-invokable: true
 disable-model-invocation: false
 handoffs:
