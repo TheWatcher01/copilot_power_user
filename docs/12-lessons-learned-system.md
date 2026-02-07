@@ -47,12 +47,12 @@ Session N+1 :
 
 ## Les 4 fichiers de memoire
 
-| Fichier | Contenu | Quand ecrire |
-|---------|---------|-------------|
-| [lessons-learned.md](../lessons/lessons-learned.md) | Lecons generiques chronologiques | Apres chaque PASS du Critic |
+| Fichier                                                 | Contenu                          | Quand ecrire                   |
+| ------------------------------------------------------- | -------------------------------- | ------------------------------ |
+| [lessons-learned.md](../lessons/lessons-learned.md)     | Lecons generiques chronologiques | Apres chaque PASS du Critic    |
 | [development-guide.md](../lessons/development-guide.md) | Patterns et conventions evoluant | Quand un pattern est stabilise |
-| [error-playbook.md](../lessons/error-playbook.md) | Erreurs + resolutions | Quand une erreur est resolue |
-| [session-log.md](../lessons/session-log.md) | Journal factuel des sessions | A chaque fin de session |
+| [error-playbook.md](../lessons/error-playbook.md)       | Erreurs + resolutions            | Quand une erreur est resolue   |
+| [session-log.md](../lessons/session-log.md)             | Journal factuel des sessions     | A chaque fin de session        |
 
 ## Format d'une lecon
 
@@ -68,6 +68,7 @@ Session N+1 :
 ### Criteres de qualite
 
 Une bonne lecon est :
+
 - **Factuelle** : basee sur des observations
 - **Actionnable** : la regle peut etre appliquee
 - **Generalisable** : utile au-dela du cas specifique
@@ -121,12 +122,12 @@ PASS, il :
 
 ## Pieges courants
 
-| Piege | Symptome | Solution |
-|-------|----------|----------|
-| Lecons jamais lues | Copilot repete les erreurs | Verifier les liens dans copilot-instructions.md |
-| Trop de lecons | Surcharge du contexte | Archiver les anciennes, garder les plus impactantes |
-| Lecons non validees | Hallucinations persistees | Toujours valider avant ecriture |
-| Fichier trop long | Chargement lent | Limiter a ~100 entries par fichier |
+| Piege               | Symptome                   | Solution                                            |
+| ------------------- | -------------------------- | --------------------------------------------------- |
+| Lecons jamais lues  | Copilot repete les erreurs | Verifier les liens dans copilot-instructions.md     |
+| Trop de lecons      | Surcharge du contexte      | Archiver les anciennes, garder les plus impactantes |
+| Lecons non validees | Hallucinations persistees  | Toujours valider avant ecriture                     |
+| Fichier trop long   | Chargement lent            | Limiter a ~100 entries par fichier                  |
 
 ## References
 

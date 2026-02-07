@@ -18,11 +18,13 @@ voulez supporter egalement Cursor et Claude Code.
 # Mon Projet — Instructions globales
 
 ## Conventions
+
 - TypeScript strict, ESM only
 - Tests avec Vitest
 - Commits conventionnels (feat:, fix:, docs:)
 
 ## Securite
+
 - Pas de secrets en clair
 - Sanitiser les entrees
 ```
@@ -33,7 +35,6 @@ voulez supporter egalement Cursor et Claude Code.
 ---
 applyTo: "**/*.ts"
 ---
-
 # Instructions TypeScript
 - strict: true
 - Pas de any
@@ -48,9 +49,9 @@ applyTo: "**/*.ts"
     "context7": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@latest"]
-    }
-  }
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+    },
+  },
 }
 ```
 
@@ -67,11 +68,13 @@ globs: []
 # Mon Projet — Instructions globales
 
 ## Conventions
+
 - TypeScript strict, ESM only
 - Tests avec Vitest
 - Commits conventionnels (feat:, fix:, docs:)
 
 ## Securite
+
 - Pas de secrets en clair
 - Sanitiser les entrees
 ```
@@ -85,6 +88,7 @@ globs: ["**/*.ts"]
 ---
 
 # Instructions TypeScript
+
 - strict: true
 - Pas de any
 - Interfaces pour les objets
@@ -99,9 +103,9 @@ globs: ["**/*.ts"]
     "context7": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@latest"]
-    }
-  }
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+    },
+  },
 }
 ```
 
@@ -113,15 +117,18 @@ globs: ["**/*.ts"]
 # Mon Projet — Instructions
 
 ## Conventions
+
 - TypeScript strict, ESM only
 - Tests avec Vitest
 - Commits conventionnels (feat:, fix:, docs:)
 
 ## Securite
+
 - Pas de secrets en clair
 - Sanitiser les entrees
 
 ## TypeScript
+
 - strict: true
 - Pas de any
 - Interfaces pour les objets
@@ -137,9 +144,9 @@ instructions globales et les instructions par langage.
   "mcpServers": {
     "context7": {
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@latest"]
-    }
-  }
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+    },
+  },
 }
 ```
 

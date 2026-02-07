@@ -9,17 +9,17 @@
 
 ## Table de compatibilite complete
 
-| Concept | Copilot (VS Code) | Cursor | Claude Code | Windsurf |
-|---------|-------------------|--------|-------------|----------|
-| Instructions globales | `.github/copilot-instructions.md` | `.cursor/rules/*.mdc` | `CLAUDE.md` | `.windsurfrules` |
-| Instructions cross-agent | `AGENTS.md` | — | `CLAUDE.md` | — |
-| Instructions conditionnelles | `*.instructions.md` (`applyTo`) | `*.mdc` (`globs`) | — | — |
-| Custom agents | `.github/agents/*.agent.md` | — | — | — |
-| Prompt files | `.github/prompts/*.prompt.md` | — | `/commands/*.md` | — |
-| Agent Skills | `.github/skills/*/SKILL.md` | — | `.claude/skills/*/SKILL.md` | — |
-| MCP Servers | `.vscode/mcp.json` | `.cursor/mcp.json` | `.mcp.json` | `.codeium/mcp.json` |
-| Tool Sets | `toolsets.jsonc` (via commande) | — | — | — |
-| Memoire/Lecons | `lessons/` (custom) + Copilot Memory | — | `~/.claude/memory.json` | — |
+| Concept                      | Copilot (VS Code)                    | Cursor                | Claude Code                 | Windsurf            |
+| ---------------------------- | ------------------------------------ | --------------------- | --------------------------- | ------------------- |
+| Instructions globales        | `.github/copilot-instructions.md`    | `.cursor/rules/*.mdc` | `CLAUDE.md`                 | `.windsurfrules`    |
+| Instructions cross-agent     | `AGENTS.md`                          | —                     | `CLAUDE.md`                 | —                   |
+| Instructions conditionnelles | `*.instructions.md` (`applyTo`)      | `*.mdc` (`globs`)     | —                           | —                   |
+| Custom agents                | `.github/agents/*.agent.md`          | —                     | —                           | —                   |
+| Prompt files                 | `.github/prompts/*.prompt.md`        | —                     | `/commands/*.md`            | —                   |
+| Agent Skills                 | `.github/skills/*/SKILL.md`          | —                     | `.claude/skills/*/SKILL.md` | —                   |
+| MCP Servers                  | `.vscode/mcp.json`                   | `.cursor/mcp.json`    | `.mcp.json`                 | `.codeium/mcp.json` |
+| Tool Sets                    | `toolsets.jsonc` (via commande)      | —                     | —                           | —                   |
+| Memoire/Lecons               | `lessons/` (custom) + Copilot Memory | —                     | `~/.claude/memory.json`     | —                   |
 
 ## Ce qui est portable
 
@@ -46,11 +46,11 @@
 
 ### Copilot → Cursor
 
-| Etape | Source | Destination |
-|-------|--------|-------------|
-| Instructions globales | `.github/copilot-instructions.md` | `.cursor/rules/global.mdc` |
+| Etape                    | Source                                  | Destination                                    |
+| ------------------------ | --------------------------------------- | ---------------------------------------------- |
+| Instructions globales    | `.github/copilot-instructions.md`       | `.cursor/rules/global.mdc`                     |
 | Instructions par fichier | `*.instructions.md` (`applyTo: "*.py"`) | `.cursor/rules/python.mdc` (`globs: ["*.py"]`) |
-| MCP Servers | `.vscode/mcp.json` | `.cursor/mcp.json` (copier tel quel) |
+| MCP Servers              | `.vscode/mcp.json`                      | `.cursor/mcp.json` (copier tel quel)           |
 
 **Format `.mdc` de Cursor** :
 
@@ -61,23 +61,24 @@ globs: ["**/*.py"]
 ---
 
 # Instructions Python
+
 [contenu identique au .instructions.md]
 ```
 
 ### Copilot → Claude Code
 
-| Etape | Source | Destination |
-|-------|--------|-------------|
-| Instructions globales | `copilot-instructions.md` + `AGENTS.md` | `CLAUDE.md` (fusionner) |
-| Skills | `.github/skills/` | `.claude/skills/` (copier) |
-| MCP Servers | `.vscode/mcp.json` | `.mcp.json` (adapter format) |
+| Etape                 | Source                                  | Destination                  |
+| --------------------- | --------------------------------------- | ---------------------------- |
+| Instructions globales | `copilot-instructions.md` + `AGENTS.md` | `CLAUDE.md` (fusionner)      |
+| Skills                | `.github/skills/`                       | `.claude/skills/` (copier)   |
+| MCP Servers           | `.vscode/mcp.json`                      | `.mcp.json` (adapter format) |
 
 ### Copilot → Windsurf
 
-| Etape | Source | Destination |
-|-------|--------|-------------|
+| Etape                 | Source                    | Destination                     |
+| --------------------- | ------------------------- | ------------------------------- |
 | Instructions globales | `copilot-instructions.md` | `.windsurfrules` (texte simple) |
-| MCP Servers | `.vscode/mcp.json` | `.codeium/mcp.json` (adapter) |
+| MCP Servers           | `.vscode/mcp.json`        | `.codeium/mcp.json` (adapter)   |
 
 ## Support multi-outils simultane
 

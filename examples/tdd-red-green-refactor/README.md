@@ -73,7 +73,6 @@ handoffs:
     prompt: "Refactore le code sans casser les tests."
     send: false
 ---
-
 # Green — Fais passer le test
 
 Tu es l'agent Green du cycle TDD. Ecris le MINIMUM de code necessaire
@@ -100,7 +99,6 @@ handoffs:
     prompt: "Ecris le prochain test pour la prochaine fonctionnalite."
     send: false
 ---
-
 # Refactor — Nettoie le code
 
 Tu es l'agent Refactor du cycle TDD. Ameliore le code (nommage, structure,
@@ -151,9 +149,7 @@ Lancement : FAIL (retourne NaN)
 
 ```typescript
 export function parsePrice(input: string): number {
-  const cleaned = input
-    .replace(/[A-Z$€£]/g, "")
-    .trim();
+  const cleaned = input.replace(/[A-Z$€£]/g, "").trim();
   if (cleaned.includes(",")) {
     return parseFloat(cleaned.replace(/\./g, "").replace(",", "."));
   }

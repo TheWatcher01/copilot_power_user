@@ -29,16 +29,16 @@ code .
 
 ## 📚 Les 8 couches de personnalisation
 
-| # | Couche | Description | Guide |
-|---|--------|-------------|-------|
-| 1 | **Custom Instructions** | Regles always-on pour tout le workspace | [Guide](docs/01-custom-instructions.md) |
-| 2 | **Prompt Files** | Slash commands reutilisables (`/scaffold`, `/review`) | [Guide](docs/02-prompt-files.md) |
-| 3 | **Custom Agents** | Personas specialises avec handoffs | [Guide](docs/03-custom-agents.md) |
-| 4 | **Agent Skills** | Packages de connaissances (standard agentskills.io) | [Guide](docs/04-agent-skills.md) |
-| 5 | **MCP & Tool Sets** | Outils externes via Model Context Protocol | [Guide](docs/05-mcp-tools-toolsets.md) |
-| 6 | **Language Models** | Strategies multi-modeles et fallback | [Guide](docs/06-language-models.md) |
-| 7 | **Agent Critique** | Boucle de feedback OODA automatisee | [Guide](docs/11-agent-critique-feedback.md) |
-| 8 | **Lessons-Learned** | Memoire persistante entre sessions | [Guide](docs/12-lessons-learned-system.md) |
+| #   | Couche                  | Description                                           | Guide                                       |
+| --- | ----------------------- | ----------------------------------------------------- | ------------------------------------------- |
+| 1   | **Custom Instructions** | Regles always-on pour tout le workspace               | [Guide](docs/01-custom-instructions.md)     |
+| 2   | **Prompt Files**        | Slash commands reutilisables (`/scaffold`, `/review`) | [Guide](docs/02-prompt-files.md)            |
+| 3   | **Custom Agents**       | Personas specialises avec handoffs                    | [Guide](docs/03-custom-agents.md)           |
+| 4   | **Agent Skills**        | Packages de connaissances (standard agentskills.io)   | [Guide](docs/04-agent-skills.md)            |
+| 5   | **MCP & Tool Sets**     | Outils externes via Model Context Protocol            | [Guide](docs/05-mcp-tools-toolsets.md)      |
+| 6   | **Language Models**     | Strategies multi-modeles et fallback                  | [Guide](docs/06-language-models.md)         |
+| 7   | **Agent Critique**      | Boucle de feedback OODA automatisee                   | [Guide](docs/11-agent-critique-feedback.md) |
+| 8   | **Lessons-Learned**     | Memoire persistante entre sessions                    | [Guide](docs/12-lessons-learned-system.md)  |
 
 📖 **Vue d'ensemble** : [docs/00-overview.md](docs/00-overview.md)
 
@@ -73,9 +73,6 @@ copilot_power_user/
 │       ├── encyclopedia-builder/        # Templates pour les guides
 │       ├── lesson-extractor/            # Extraction de lecons
 │       └── cross-tool-porter/           # Migration Copilot/Cursor/Claude
-├── .vscode/
-│   ├── mcp.json                         # Serveurs MCP (Context7)
-│   └── settings.json                    # Settings Power User
 ├── lessons/
 │   ├── lessons-learned.md               # Lecons chronologiques
 │   ├── development-guide.md             # Patterns du projet
@@ -85,10 +82,13 @@ copilot_power_user/
 ├── examples/
 │   ├── pipeline-planner-impl-review/    # Workflow orchestre complet
 │   ├── tdd-red-green-refactor/          # TDD avec 3 agents
-│   └── cross-tool-migration/            # Migration entre outils
+│   ├── cross-tool-migration/            # Migration entre outils
+│   └── vscode-config/                   # Settings & MCP recommandes
+│       ├── settings.json
+│       └── mcp.json
+├── .gitignore                           # Exclut .vscode/, .env, etc.
 ├── AGENTS.md                            # Instructions cross-agent
 ├── COPILOT-FILES-INDEX.md               # Index technique de reference
-├── build-encyclopedia.prompt.md         # Prompt maitre (ce qui a genere tout)
 └── README.md                            # Ce fichier
 ```
 
@@ -127,11 +127,11 @@ Voir [docs/12-lessons-learned-system.md](docs/12-lessons-learned-system.md).
 
 ## 🔀 Compatibilite cross-outils
 
-| Concept | Copilot | Cursor | Claude Code | Windsurf |
-|---------|---------|--------|-------------|----------|
-| Instructions | `.github/copilot-instructions.md` | `.cursor/rules/*.mdc` | `CLAUDE.md` | `.windsurfrules` |
-| Skills | `.github/skills/*/SKILL.md` | — | `.claude/skills/*/SKILL.md` | — |
-| MCP | `.vscode/mcp.json` | `.cursor/mcp.json` | `.mcp.json` | `.codeium/mcp.json` |
+| Concept      | Copilot                           | Cursor                | Claude Code                 | Windsurf            |
+| ------------ | --------------------------------- | --------------------- | --------------------------- | ------------------- |
+| Instructions | `.github/copilot-instructions.md` | `.cursor/rules/*.mdc` | `CLAUDE.md`                 | `.windsurfrules`    |
+| Skills       | `.github/skills/*/SKILL.md`       | —                     | `.claude/skills/*/SKILL.md` | —                   |
+| MCP          | `.vscode/mcp.json`                | `.cursor/mcp.json`    | `.mcp.json`                 | `.codeium/mcp.json` |
 
 Voir [docs/14-cross-tool-compat.md](docs/14-cross-tool-compat.md).
 
@@ -139,12 +139,12 @@ Voir [docs/14-cross-tool-compat.md](docs/14-cross-tool-compat.md).
 
 ## 📖 Guides complementaires
 
-| Guide | Sujet |
-|-------|-------|
-| [08 — Prompt Engineering SOTA](docs/08-prompt-engineering-sota.md) | CoT, structured output, GOLDE |
-| [09 — Tips Power User](docs/09-tips-power-user.md) | Raccourcis, diagnostics, astuces |
-| [10 — Awesome Copilot](docs/10-awesome-copilot-catalog.md) | Ressources communautaires |
-| [13 — Securite](docs/13-security-approvals.md) | Approbations tools/terminal/URL |
+| Guide                                                              | Sujet                            |
+| ------------------------------------------------------------------ | -------------------------------- |
+| [08 — Prompt Engineering SOTA](docs/08-prompt-engineering-sota.md) | CoT, structured output, GOLDE    |
+| [09 — Tips Power User](docs/09-tips-power-user.md)                 | Raccourcis, diagnostics, astuces |
+| [10 — Awesome Copilot](docs/10-awesome-copilot-catalog.md)         | Ressources communautaires        |
+| [13 — Securite](docs/13-security-approvals.md)                     | Approbations tools/terminal/URL  |
 
 ---
 

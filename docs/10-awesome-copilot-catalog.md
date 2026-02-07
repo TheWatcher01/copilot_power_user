@@ -8,13 +8,13 @@
 
 ## Ressources officielles
 
-| Ressource | Description | Lien |
-|-----------|-------------|------|
+| Ressource             | Description                       | Lien                                                                                       |
+| --------------------- | --------------------------------- | ------------------------------------------------------------------------------------------ |
 | Documentation VS Code | Guide complet de personnalisation | [code.visualstudio.com](https://code.visualstudio.com/docs/copilot/customization/overview) |
-| Agent Skills spec | Standard ouvert pour les skills | [agentskills.io](https://agentskills.io/) |
-| MCP spec | Standard ouvert pour les outils | [modelcontextprotocol.io](https://modelcontextprotocol.io/) |
-| Awesome Copilot | Liste curatee communautaire | [github/awesome-copilot](https://github.com/github/awesome-copilot) |
-| MCP Servers officiels | Serveurs MCP maintenus | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) |
+| Agent Skills spec     | Standard ouvert pour les skills   | [agentskills.io](https://agentskills.io/)                                                  |
+| MCP spec              | Standard ouvert pour les outils   | [modelcontextprotocol.io](https://modelcontextprotocol.io/)                                |
+| Awesome Copilot       | Liste curatee communautaire       | [github/awesome-copilot](https://github.com/github/awesome-copilot)                        |
+| MCP Servers officiels | Serveurs MCP maintenus            | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers)            |
 
 ## Skills communautaires
 
@@ -42,14 +42,14 @@ immediatement detectees par Copilot.
 
 ## MCP Servers populaires
 
-| Serveur | Description | Type |
-|---------|-------------|------|
-| Context7 | Documentation technique a jour | stdio (npx) |
-| GitHub MCP | Interaction avec l'API GitHub | stdio |
-| Filesystem MCP | Operations fichiers avancees | stdio |
-| Browser MCP | Navigation web automatisee | stdio |
-| PostgreSQL MCP | Interaction avec PostgreSQL | stdio |
-| Brave Search MCP | Recherche web | stdio |
+| Serveur          | Description                    | Type        |
+| ---------------- | ------------------------------ | ----------- |
+| Context7         | Documentation technique a jour | stdio (npx) |
+| GitHub MCP       | Interaction avec l'API GitHub  | stdio       |
+| Filesystem MCP   | Operations fichiers avancees   | stdio       |
+| Browser MCP      | Navigation web automatisee     | stdio       |
+| PostgreSQL MCP   | Interaction avec PostgreSQL    | stdio       |
+| Brave Search MCP | Recherche web                  | stdio       |
 
 ### Configuration rapide
 
@@ -60,37 +60,37 @@ immediatement detectees par Copilot.
     "context7": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@latest"]
+      "args": ["-y", "@upstash/context7-mcp@latest"],
     },
     "github": {
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-github"],
       "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github-token}"
-      }
-    }
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${input:github-token}",
+      },
+    },
   },
   "inputs": [
     {
       "type": "promptString",
       "id": "github-token",
       "description": "GitHub Personal Access Token",
-      "password": true
-    }
-  ]
+      "password": true,
+    },
+  ],
 }
 ```
 
 ## Extensions VS Code complementaires
 
-| Extension | Editeur | Utile pour |
-|-----------|---------|------------|
-| GitHub Copilot | VS Code | Base — agent, chat, completions |
-| GitHub Copilot Chat | VS Code | Chat et agents |
-| Ruff | VS Code | Linting Python rapide |
-| Prettier | VS Code | Formatage multi-langages |
-| ESLint | VS Code | Linting TypeScript/JavaScript |
+| Extension           | Editeur | Utile pour                      |
+| ------------------- | ------- | ------------------------------- |
+| GitHub Copilot      | VS Code | Base — agent, chat, completions |
+| GitHub Copilot Chat | VS Code | Chat et agents                  |
+| Ruff                | VS Code | Linting Python rapide           |
+| Prettier            | VS Code | Formatage multi-langages        |
+| ESLint              | VS Code | Linting TypeScript/JavaScript   |
 
 ## Ou trouver plus de ressources
 

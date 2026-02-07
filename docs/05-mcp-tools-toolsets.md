@@ -3,7 +3,7 @@
 > **Resume** : Connecter des outils et services externes a Copilot via le
 > Model Context Protocol (MCP) et organiser les outils avec les Tool Sets.
 > **Prerequis** : [03 — Custom Agents](03-custom-agents.md)
-> **Fichiers de reference** : [.vscode/mcp.json](../.vscode/mcp.json)
+> **Fichiers de reference** : [examples/vscode-config/mcp.json](../examples/vscode-config/mcp.json)
 
 ---
 

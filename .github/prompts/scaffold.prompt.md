@@ -3,7 +3,7 @@ name: "scaffold"
 description: "Générer la structure de fichiers et le boilerplate pour un nouveau module, composant ou feature"
 argument-hint: "Décris le composant à créer (ex: 'API REST utilisateurs avec CRUD')"
 agent: "agent"
-model: "Claude Opus 4"
+model: "Claude Opus 4.5"
 tools:
   - "codebase"
   - "search"

@@ -3,13 +3,14 @@
 > **Resume** : Configurer les mecanismes d'approbation des outils, du terminal
 > et des URLs pour securiser l'utilisation de Copilot en mode agent.
 > **Prerequis** : [05 — MCP Tools](05-mcp-tools-toolsets.md)
-> **Fichier de reference** : [settings.json](../.vscode/settings.json)
+> **Fichier de reference** : [settings.json](../examples/vscode-config/settings.json)
 
 ---
 
 ## Concepts cles
 
 Quand Copilot travaille en mode agent, il peut :
+
 - Executer des commandes terminal
 - Appeler des outils MCP
 - Acceder a des URLs
@@ -56,6 +57,7 @@ demandee avec le contenu exact de la commande.
 ```
 
 Regles pour les patterns :
+
 - Approuver uniquement les commandes **en lecture** ou **idempotentes**
 - Ne jamais approuver `rm`, `sudo`, `curl | bash`, `npm publish`
 - Utiliser des patterns precis, pas des regex trop larges
@@ -88,17 +90,13 @@ qui limite l'acces au systeme de fichiers et au reseau.
   "chat.tools.terminal.sandbox.linuxFileSystem": {
     "allowWrite": ["${workspaceFolder}/**"],
     "denyWrite": ["/etc/**", "/usr/**"],
-    "denyRead": ["${userHome}/.ssh/**", "${userHome}/.gnupg/**"]
+    "denyRead": ["${userHome}/.ssh/**", "${userHome}/.gnupg/**"],
   },
 
   // Restreindre le reseau
   "chat.tools.terminal.sandbox.network": {
-    "allowedDomains": [
-      "registry.npmjs.org",
-      "pypi.org",
-      "api.github.com"
-    ]
-  }
+    "allowedDomains": ["registry.npmjs.org", "pypi.org", "api.github.com"],
+  },
 }
 ```
 
@@ -121,9 +119,9 @@ qui limite l'acces au systeme de fichiers et au reseau.
     "npm test": true,
     "npm run lint": true,
     "git status": true,
-    "git diff": true
+    "git diff": true,
   },
-  "chat.tools.terminal.sandbox.enabled": true
+  "chat.tools.terminal.sandbox.enabled": true,
 }
 ```
 
@@ -136,7 +134,7 @@ qui limite l'acces au systeme de fichiers et au reseau.
     "search": true,
     "problems": true,
     "usages": true,
-    "changes": true
+    "changes": true,
   },
   "chat.tools.terminal.autoApprove": {
     "npm test": true,
@@ -146,9 +144,9 @@ qui limite l'acces au systeme de fichiers et au reseau.
     "ruff": true,
     "git status": true,
     "git diff": true,
-    "git log": true
+    "git log": true,
   },
-  "chat.tools.terminal.sandbox.enabled": true
+  "chat.tools.terminal.sandbox.enabled": true,
 }
 ```
 
@@ -157,7 +155,7 @@ qui limite l'acces au systeme de fichiers et au reseau.
 ```jsonc
 {
   // NE JAMAIS UTILISER EN PRODUCTION
-  "chat.tools.global.autoApprove": true
+  "chat.tools.global.autoApprove": true,
 }
 ```
 
@@ -171,10 +169,10 @@ qui limite l'acces au systeme de fichiers et au reseau.
 
 ## Commandes utiles
 
-| Commande | Fonction |
-|----------|----------|
-| `Chat: Reset Tool Confirmations` | Reinitialiser toutes les approbations |
-| `MCP: Reset Trust` | Reinitialiser la confiance des serveurs MCP |
+| Commande                         | Fonction                                    |
+| -------------------------------- | ------------------------------------------- |
+| `Chat: Reset Tool Confirmations` | Reinitialiser toutes les approbations       |
+| `MCP: Reset Trust`               | Reinitialiser la confiance des serveurs MCP |
 
 ## References
 

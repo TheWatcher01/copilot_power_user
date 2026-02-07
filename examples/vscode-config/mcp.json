@@ -1,5 +1,6 @@
 {
   // Configuration des serveurs MCP pour le workspace Copilot Power User
+  // Copier ce fichier dans .vscode/mcp.json pour l'activer
   // Voir : https://code.visualstudio.com/docs/copilot/customization/mcp-servers
   "servers": {
     // Context7 — Documentation technique à jour pour les bibliothèques

@@ -7,16 +7,16 @@
 
 ## Les 8 couches de personnalisation
 
-| # | Couche | Quoi | Fichiers cles | Guide |
-|---|--------|------|---------------|-------|
-| 1 | Custom Instructions | Dire a Copilot comment travailler (always-on) | `.github/copilot-instructions.md`, `*.instructions.md`, `AGENTS.md` | [Guide](01-custom-instructions.md) |
-| 2 | Prompt Files | Creer des slash commands reutilisables | `.github/prompts/*.prompt.md` | [Guide](02-prompt-files.md) |
-| 3 | Custom Agents | Definir des personas specialises | `.github/agents/*.agent.md` | [Guide](03-custom-agents.md) |
-| 4 | Agent Skills | Packages de connaissances reutilisables | `.github/skills/*/SKILL.md` | [Guide](04-agent-skills.md) |
-| 5 | MCP & Tool Sets | Connecter des outils externes | `.vscode/mcp.json` | [Guide](05-mcp-tools-toolsets.md) |
-| 6 | Language Models | Strategies multi-modeles | Frontmatter `model:` | [Guide](06-language-models.md) |
-| 7 | Agent Critique | Boucle de feedback automatisee (OODA) | `critic.agent.md` | [Guide](11-agent-critique-feedback.md) |
-| 8 | Lessons-Learned | Memoire persistante entre sessions | `lessons/` | [Guide](12-lessons-learned-system.md) |
+| #   | Couche              | Quoi                                          | Fichiers cles                                                       | Guide                                  |
+| --- | ------------------- | --------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------- |
+| 1   | Custom Instructions | Dire a Copilot comment travailler (always-on) | `.github/copilot-instructions.md`, `*.instructions.md`, `AGENTS.md` | [Guide](01-custom-instructions.md)     |
+| 2   | Prompt Files        | Creer des slash commands reutilisables        | `.github/prompts/*.prompt.md`                                       | [Guide](02-prompt-files.md)            |
+| 3   | Custom Agents       | Definir des personas specialises              | `.github/agents/*.agent.md`                                         | [Guide](03-custom-agents.md)           |
+| 4   | Agent Skills        | Packages de connaissances reutilisables       | `.github/skills/*/SKILL.md`                                         | [Guide](04-agent-skills.md)            |
+| 5   | MCP & Tool Sets     | Connecter des outils externes                 | `.vscode/mcp.json`                                                  | [Guide](05-mcp-tools-toolsets.md)      |
+| 6   | Language Models     | Strategies multi-modeles                      | Frontmatter `model:`                                                | [Guide](06-language-models.md)         |
+| 7   | Agent Critique      | Boucle de feedback automatisee (OODA)         | `critic.agent.md`                                                   | [Guide](11-agent-critique-feedback.md) |
+| 8   | Lessons-Learned     | Memoire persistante entre sessions            | `lessons/`                                                          | [Guide](12-lessons-learned-system.md)  |
 
 ## Arbre de decision : quel mecanisme utiliser ?
 
@@ -53,14 +53,14 @@ Je veux que Copilot...
 
 ## Guides complementaires
 
-| Guide | Sujet |
-|-------|-------|
-| [07 — Workflows et orchestration](07-workflows-orchestration.md) | Patterns multi-agents |
-| [08 — Prompt engineering SOTA](08-prompt-engineering-sota.md) | Techniques avancees |
-| [09 — Tips power user](09-tips-power-user.md) | Raccourcis et astuces |
-| [10 — Awesome Copilot catalog](10-awesome-copilot-catalog.md) | Ressources communautaires |
-| [13 — Securite et approbations](13-security-approvals.md) | Tools/terminal/URL approval |
-| [14 — Compatibilite cross-outils](14-cross-tool-compat.md) | Portabilite Cursor/Claude/Windsurf |
+| Guide                                                            | Sujet                              |
+| ---------------------------------------------------------------- | ---------------------------------- |
+| [07 — Workflows et orchestration](07-workflows-orchestration.md) | Patterns multi-agents              |
+| [08 — Prompt engineering SOTA](08-prompt-engineering-sota.md)    | Techniques avancees                |
+| [09 — Tips power user](09-tips-power-user.md)                    | Raccourcis et astuces              |
+| [10 — Awesome Copilot catalog](10-awesome-copilot-catalog.md)    | Ressources communautaires          |
+| [13 — Securite et approbations](13-security-approvals.md)        | Tools/terminal/URL approval        |
+| [14 — Compatibilite cross-outils](14-cross-tool-compat.md)       | Portabilite Cursor/Claude/Windsurf |
 
 ## Quick start (5 minutes)
 

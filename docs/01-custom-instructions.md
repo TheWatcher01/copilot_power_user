@@ -18,11 +18,11 @@ styles, regles, preferences que Copilot doit toujours respecter.
 
 Il existe 3 types :
 
-| Type | Fichier | Portee | Chargement |
-|------|---------|--------|------------|
-| Globales | `.github/copilot-instructions.md` | Tout le workspace | Always-on |
+| Type            | Fichier                                  | Portee               | Chargement    |
+| --------------- | ---------------------------------------- | -------------------- | ------------- |
+| Globales        | `.github/copilot-instructions.md`        | Tout le workspace    | Always-on     |
 | Conditionnelles | `.github/instructions/*.instructions.md` | Selon glob `applyTo` | Auto si match |
-| Cross-agent | `AGENTS.md` (racine) | Tout le workspace | Always-on |
+| Cross-agent     | `AGENTS.md` (racine)                     | Tout le workspace    | Always-on     |
 
 ## Configuration
 
@@ -34,10 +34,12 @@ Creer `.github/copilot-instructions.md` en racine du workspace :
 # Nom du projet — Instructions globales
 
 ## Conventions
+
 - Langue : Francais pour la doc, Anglais pour le code
 - Style : PEP 8 pour Python, ESLint pour TypeScript
 
 ## Securite
+
 - Ne jamais exposer de secrets
 - Sanitiser les entrees utilisateur
 ```
@@ -55,13 +57,13 @@ name: "Python conventions"
 description: "Regles specifiques au code Python"
 applyTo: "**/*.py"
 ---
-
 # Instructions Python
 - Typing complet obligatoire
 - Docstrings PEP 257
 ```
 
 Le glob `applyTo` determine quand l'instruction est chargee :
+
 - `**/*.py` : quand un fichier Python est dans le contexte
 - `src/**` : quand un fichier du dossier `src/` est dans le contexte
 - `**` : toujours applique (equivalent always-on)
@@ -97,12 +99,12 @@ Ce workspace utilise les 3 types d'instructions :
 
 ## Pieges courants
 
-| Piege | Symptome | Solution |
-|-------|----------|----------|
-| Fichier pas charge | Instructions ignorees | Verifier le chemin et le setting `useInstructionFiles` |
-| `applyTo` trop large | Pollution des requetes non pertinentes | Affiner le glob pattern |
-| Duplication | Contradictions entre fichiers | Utiliser des liens Markdown pour referencer |
-| Trop long | Copilot ignore les instructions tardives | Garder < 200 lignes par fichier |
+| Piege                | Symptome                                 | Solution                                               |
+| -------------------- | ---------------------------------------- | ------------------------------------------------------ |
+| Fichier pas charge   | Instructions ignorees                    | Verifier le chemin et le setting `useInstructionFiles` |
+| `applyTo` trop large | Pollution des requetes non pertinentes   | Affiner le glob pattern                                |
+| Duplication          | Contradictions entre fichiers            | Utiliser des liens Markdown pour referencer            |
+| Trop long            | Copilot ignore les instructions tardives | Garder < 200 lignes par fichier                        |
 
 ## Settings associes
 
@@ -112,7 +114,7 @@ Ce workspace utilise les 3 types d'instructions :
   "chat.useAgentsMdFile": true,
   "chat.includeApplyingInstructions": true,
   "chat.includeReferencedInstructions": true,
-  "chat.instructionsFilesLocations": []  // dossiers additionnels
+  "chat.instructionsFilesLocations": [], // dossiers additionnels
 }
 ```
 

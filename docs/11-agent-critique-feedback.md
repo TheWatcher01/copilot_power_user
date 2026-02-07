@@ -31,13 +31,13 @@ adapte au contexte du code review automatise :
 
 ### Les 5 dimensions d'evaluation
 
-| Dimension | Question | Poids |
-|-----------|----------|-------|
-| Correctness | Le code fait-il ce qui etait demande ? | Critique |
-| Completeness | Tout le scope est-il couvert ? | Critique |
-| Idiomatic | Le code suit-il les conventions ? | Important |
-| Security | Pas de vulnerabilites introduites ? | Critique |
-| Teachable | Y a-t-il des lecons a extraire ? | Bonus |
+| Dimension    | Question                               | Poids     |
+| ------------ | -------------------------------------- | --------- |
+| Correctness  | Le code fait-il ce qui etait demande ? | Critique  |
+| Completeness | Tout le scope est-il couvert ?         | Critique  |
+| Idiomatic    | Le code suit-il les conventions ?      | Important |
+| Security     | Pas de vulnerabilites introduites ?    | Critique  |
+| Teachable    | Y a-t-il des lecons a extraire ?       | Bonus     |
 
 ## Implementation
 
@@ -72,20 +72,24 @@ handoffs:
 ### Verdict : PASS | IMPROVE
 
 ### Scores
-| Dimension    | Score | Commentaire |
-|-------------|-------|-------------|
-| Correctness  | 4/5   | ...         |
-| Completeness | 5/5   | ...         |
+
+| Dimension    | Score | Commentaire       |
+| ------------ | ----- | ----------------- |
+| Correctness  | 4/5   | ...               |
+| Completeness | 5/5   | ...               |
 | Idiomatic    | 3/5   | Imports non tries |
-| Security     | 5/5   | ...         |
+| Security     | 5/5   | ...               |
 
 ### Feedback (si IMPROVE)
+
 | Priorite | Probleme | Action requise |
-|----------|----------|----------------|
+| -------- | -------- | -------------- |
 | P0       | ...      | ...            |
 
 ### Lecons apprises (si PASS)
+
 ## [DATE] — Titre
+
 - Contexte : ...
 - Probleme : ...
 - Solution : ...
@@ -125,6 +129,7 @@ Voir [critic.agent.md](../.github/agents/critic.agent.md) pour l'implementation
 complete de l'agent critique dans ce workspace.
 
 Le flux :
+
 - `@Planner` analyse une tache → produit un plan
 - `@Implementer` code → produit des fichiers
 - `@Reviewer` valide → produit un rapport

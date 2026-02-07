@@ -81,7 +81,7 @@ Synchroniser vos prompts et instructions entre machines :
 
 ### Settings recommandes
 
-Voir [.vscode/settings.json](../.vscode/settings.json) pour la configuration
+Voir [examples/vscode-config/settings.json](../examples/vscode-config/settings.json) pour la configuration
 complete. Points cles :
 
 ```jsonc

@@ -20,6 +20,7 @@ Utiliser le format suivant :
 ```
 
 Processus :
+
 1. L'agent critique (ou le prompt `/learn`) propose une leçon
 2. L'humain valide le contenu
 3. La leçon est ajoutée en haut de ce fichier

@@ -1,0 +1,28 @@
+# ─── Local VS Code config ─────────────────────────────────────────────
+# Ignoré pour ne pas parasiter la config locale des contributeurs.
+# Les settings recommandés sont dans examples/vscode-config/
+.vscode/
+
+# ─── Environnement ────────────────────────────────────────────────────
+.env
+.env.local
+*.key
+*.pem
+
+# ─── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ─── Node.js ──────────────────────────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ─── OS ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
