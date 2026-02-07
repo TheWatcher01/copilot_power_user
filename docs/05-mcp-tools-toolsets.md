@@ -139,6 +139,56 @@ tools:
 | MCP Apps | UI interactives dans le chat | Experimental |
 | Sampling | Le serveur demande une completion au modele | Experimental |
 
+## MCP en Remote-SSH / WSL
+
+### Le probleme
+
+Quand VS Code est connecte en **Remote-SSH** ou **WSL**, le VS Code Server
+tourne sur la machine distante. Il lit la `mcp.json` **de ce serveur** — pas
+celle de la machine locale. Vos serveurs MCP semblent absents.
+
+### Strategie recommandee
+
+| Emplacement | Usage | Avantage |
+|-------------|-------|----------|
+| `~/.config/Code/User/mcp.json` (distant) | Config globale sur chaque serveur | Disponible pour tous les workspaces |
+| `.vscode/mcp.json` (workspace) | Overrides par projet | Specifique, gitignored |
+
+**Approche optimale** :
+
+1. Installer les MCP **cote Linux** (WSL ou serveur distant), pas Windows
+2. Utiliser `/usr/bin/npx` comme commande (chemin absolu, pas de confusion)
+3. Deployer la config via le script [deploy-mcp.sh](../examples/mcp-deploy/deploy-mcp.sh)
+4. Activer/desactiver les serveurs par workspace dans le panneau MCP
+
+```bash
+# Deployer la config MCP sur tous vos serveurs
+./examples/mcp-deploy/deploy-mcp.sh
+
+# Ou sur un serveur specifique
+./examples/mcp-deploy/deploy-mcp.sh vps-kb
+```
+
+### Prerequis sur le serveur distant
+
+```bash
+# Node.js + npx requis pour les serveurs MCP stdio
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+### Securiser les credentials
+
+Ne jamais mettre de cles API en clair dans `mcp.json`. Utiliser :
+
+```jsonc
+// Prompt securise (VS Code demande la valeur au lancement)
+"headers": { "API_KEY": "${input:my_api_key}" }
+
+// Variable d'environnement (lue depuis le shell du serveur)
+"env": { "API_KEY": "${env:MY_API_KEY}" }
+```
+
 ## Pieges courants
 
 | Piege | Symptome | Solution |
@@ -147,6 +197,8 @@ tools:
 | `npx` pas installe | Erreur de commande | Installer Node.js |
 | Trop d'outils | Depassement limite 128 | Utiliser des Tool Sets pour filtrer |
 | Credentials en clair | Risque securite | Utiliser `${input:id}` avec `password: true` |
+| Remote-SSH : MCP absents | Config locale non lue | Deployer `mcp.json` sur le serveur distant |
+| WSL : chemins Windows | `npx.cmd` introuvable | Utiliser `/usr/bin/npx` (cote Linux) |
 
 ## References
 
