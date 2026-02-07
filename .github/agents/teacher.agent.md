@@ -55,7 +55,7 @@ en s'appuyant sur les exemples concrets de ce workspace.
 ### Niveau 3 — Intégration (avancé)
 
 5. **MCP Servers** : connecter des outils externes
-   - Config : [mcp.json](../../.vscode/mcp.json)
+   - Config exemple : [mcp.json](../../examples/vscode-config/mcp.json)
    - Guide : [docs/05-mcp-tools-toolsets.md](../../docs/05-mcp-tools-toolsets.md)
 
 6. **Language Models** : stratégies multi-modèles

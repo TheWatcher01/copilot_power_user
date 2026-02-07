@@ -1,14 +1,96 @@
 {
-  // Configuration des serveurs MCP pour le workspace Copilot Power User
-  // Copier ce fichier dans .vscode/mcp.json pour l'activer
-  // Voir : https://code.visualstudio.com/docs/copilot/customization/mcp-servers
+  // ═══════════════════════════════════════════════════════════════════════════
+  // MCP Servers — Config réelle (extraite de ~/.config/Code/User/mcp.json)
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Stratégie : config globale Ubuntu (~/.config/Code/User/mcp.json) pour tous
+  // les workspaces WSL. Activer/désactiver par workspace dans le MCP panel.
+  // NE PAS utiliser la mcp.json Windows quand on dev dans WSL.
+
+  "inputs": [
+    {
+      "id": "memory_file_path",
+      "type": "promptString",
+      "description": "Path to the memory storage file (optional)",
+      "password": false
+    },
+    {
+      "id": "context7_api_key",
+      "type": "promptString",
+      "description": "Context7 API key (optional). Get one at https://context7.com/dashboard",
+      "password": true
+    }
+  ],
   "servers": {
-    // Context7 — Documentation technique à jour pour les bibliothèques
-    // Fournit les tools resolve-library-id et get-library-docs
+    // ─── GitHub Copilot MCP (built-in) ─────────────────────────────────────
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "type": "http"
+    },
+
+    // ─── Documentation technique ───────────────────────────────────────────
     "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "${input:context7_api_key}"
+      },
+      "tools": ["get-library-docs", "resolve-library-id"]
+    },
+
+    // ─── Browser & Testing ─────────────────────────────────────────────────
+    "playwright": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp@latest"]
+      "command": "/usr/bin/npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "/usr/bin/npx",
+      "args": [
+        "-y", "chrome-devtools-mcp@latest",
+        "--headless", "--isolated",
+        "--executablePath", "/usr/bin/google-chrome"
+      ]
+    },
+
+    // ─── AI & Raisonnement ─────────────────────────────────────────────────
+    "sequentialthinking": {
+      "type": "stdio",
+      "command": "/usr/bin/npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking@latest"]
+    },
+    "copilot": {
+      "type": "stdio",
+      "command": "/usr/bin/npx",
+      "args": ["-y", "@leonardommello/copilot-mcp-server"]
+    },
+
+    // ─── Mémoire persistante ───────────────────────────────────────────────
+    "memory": {
+      "type": "stdio",
+      "command": "/usr/bin/npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@latest"],
+      "env": {
+        "MEMORY_FILE_PATH": "${input:memory_file_path}"
+      }
+    },
+
+    // ─── Bases de données ──────────────────────────────────────────────────
+    "mongodb": {
+      "type": "stdio",
+      "command": "/usr/bin/npx",
+      "args": ["-y", "mongodb-mcp-server@latest"]
+    },
+    "prisma-postgres": {
+      "type": "http",
+      "url": "https://mcp.prisma.io/mcp"
+    },
+
+    // ─── Frameworks ────────────────────────────────────────────────────────
+    "next-devtools": {
+      "type": "stdio",
+      "command": "/usr/bin/npx",
+      "args": ["-y", "next-devtools-mcp@latest"]
     }
   }
 }
